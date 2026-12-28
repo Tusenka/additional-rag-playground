@@ -1,0 +1,12 @@
+langchain
+langchain-community
+langchain-core
+langchain-openai
+openai
+bs4
+chromadb
+python-dotenv
+colorama
+tqdm
+tiktoken
+nltk
