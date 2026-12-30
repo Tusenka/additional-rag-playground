@@ -1,10 +1,11 @@
-from typing_extensions import TypedDict
-from langchain_core.documents import Document
-from langgraph.graph import END, StateGraph
 from pprint import pprint
 from typing import List, Any
+
 from colorama import Fore
+from langgraph.graph import StateGraph
 from query import retriever, assess_retrieved_docs, rewrite_query as rewrite_query_o, search_web, generate_answer
+from typing_extensions import TypedDict
+
 
 # https://github.com/langchain-ai/langgraph/tree/main?ref=blog.langchain.dev
 class GraphState(TypedDict):
@@ -142,9 +143,7 @@ def decide_to_search_the_web(state):
     """
 
     print("---ASSESS GRADED DOCUMENTS---")
-    question = state["question"]
     web_search = state["web_search"]
-    filtered_documents = state["documents"]
 
     if web_search == "Yes":
         # search the web
@@ -193,7 +192,7 @@ def query(query):
             print(f"Node ''{key}''")
         pprint("\n---\n")
     # Final generation
-    pprint(value)
+    pprint(value) # TODO: Note for me - More beautiful print
     return value["generation"]
  
 
