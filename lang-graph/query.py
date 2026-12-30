@@ -1,4 +1,5 @@
 import warnings
+from pprint import pprint
 
 from colorama import Fore
 from dotenv import load_dotenv
@@ -23,7 +24,7 @@ warnings.filterwarnings("ignore")
 
 load_dotenv()
 
-llm = ChatOpenAI()
+llm = ChatOpenAI(model="gpt-6-luna", model_kwargs={"reasoning_effort": "none"}, temperature=0)
 
 #### INDEXING ####
 urls = [
@@ -100,13 +101,15 @@ web_search_tool = TavilySearchResults(k=3)
 prompt = Client().pull_prompt("rlm/rag-prompt", dangerously_pull_public_prompt=True)
 
 # Retrieve and assess
-def assess_retrieved_docs(query, documents=[]):
+def assess_retrieved_docs(query, documents=None):
     """Retrieve and assess the relevance of documents to a given query."""
+    if documents is None:
+        documents = []
+
     retrieval_grader = grader_prompt | structured_llm_grader | get_score
-    docs = retriever.invoke(query)
-    doc_txt = docs[0].page_content
+    doc_txt = documents[0].page_content
     binary_score = retrieval_grader.invoke({"question": query, "documents": doc_txt})
-    return binary_score, docs
+    return binary_score, documents
 
 # Rewrite and optimize 
 def rewrite_query(query):

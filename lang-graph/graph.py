@@ -65,9 +65,9 @@ def grade_documents(state)->dict[str, Any]:
         score = assess_retrieved_docs(question, [d])
         if score == "yes":
             filtered_documents.append(d)
-            print(f"{Fore.GREEN}--- document is relevant ✅ ---{Fore.RESET}")
+            print(f'{Fore.GREEN}--- document is relevant ✅ ---{Fore.RESET} {d.page_content}')
         else:
-            print(f"{Fore.RED}--- document is not relevant ❌ ---{Fore.RESET}")
+            print(f"{Fore.RED}--- document is not relevant ❌ ---{Fore.RESET} {d.page_content}")
             web_search = "Yes"
             continue
     return {"documents": filtered_documents, "question": question, "web_search": web_search}

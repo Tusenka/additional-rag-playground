@@ -21,7 +21,7 @@ warnings.filterwarnings("ignore")
 load_dotenv()
 
 
-llm = ChatOpenAI(model_name="gpt-3.5-turbo", model_kwargs={"reasoning_effort": "none"}, temperature=0)
+llm = ChatOpenAI(model="gpt-6-luna", model_kwargs={"reasoning_effort": "none"}, temperature=0)
 
 # RAG Multi Query: Different Perspectives
 template = """You are an AI language model assistant. Your task is to generate five 
